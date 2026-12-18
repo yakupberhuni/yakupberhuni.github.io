@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Temayı ilk boyamadan önce uygula (yanıp sönmeyi önler) -->
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        var t = localStorage.getItem('yb-theme');
+        document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+        var l = localStorage.getItem('yb-lang');
+        if (l === 'en' || l === 'tr') document.documentElement.setAttribute('lang', l);
+      } catch (e) {}
+    })();
+  </script>
+
+  <title>Yakup Berhuni — Bilgisayar Mühendisliği Öğrencisi</title>
+  <meta name="description" content="Yakup Berhuni — Kahramanmaraş Sütçü İmam Üniversitesi Bilgisayar Mühendisliği öğrencisi. Otonom sistemler, ROS 2, bilgisayarlı görü, gömülü sistemler ve backend geliştirme.">
+  <meta name="author" content="Yakup Berhuni">
+  <meta name="keywords" content="Yakup Berhuni, Bilgisayar Mühendisliği, ROS 2, Robotik, Otonom Araç, TEKNOFEST, Robotaksi, OpenCV, YOLO, NVIDIA Jetson, Gömülü Sistemler, Node.js, Portföy">
+  <meta name="theme-color" content="#0B0F17">
+  <link rel="canonical" href="https://yakupberhuni.github.io/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yakup Berhuni">
+  <meta property="og:title" content="Yakup Berhuni — Bilgisayar Mühendisliği Öğrencisi">
+  <meta property="og:description" content="Otonom sistemler, robotik (ROS 2), bilgisayarlı görü, gömülü sistemler ve backend yazılım geliştirme alanlarında uçtan uca çözümler.">
+  <meta property="og:url" content="https://yakupberhuni.github.io/">
+  <meta property="og:image" content="https://yakupberhuni.github.io/assets/images/og-cover.png">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yakup Berhuni — Bilgisayar Mühendisliği Öğrencisi">
+  <meta name="twitter:description" content="Otonom sistemler, ROS 2, bilgisayarlı görü, gömülü sistemler ve backend geliştirme.">
+  <meta name="twitter:image" content="https://yakupberhuni.github.io/assets/images/og-cover.png">
+
+  <!-- Favicon (inline SVG monogram) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0F17'/%3E%3Crect x='1.5' y='1.5' width='61' height='61' rx='12.5' fill='none' stroke='%2338BDF8' stroke-opacity='.5' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='26' fill='%2338BDF8'%3EYB%3C/text%3E%3C/svg%3E">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Yapılandırılmış veri (SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Yakup Berhuni",
+    "jobTitle": "Computer Engineering Student",
+    "url": "https://yakupberhuni.github.io/",
+    "email": "mailto:yakupberhuni@gmail.com",
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Kahramanmaraş Sütçü İmam Üniversitesi"
+    },
+    "knowsAbout": ["ROS 2", "Robotics", "Autonomous Systems", "Computer Vision", "Embedded Systems", "Backend Development"],
+    "sameAs": [
+      "https://github.com/yakupberhuni/",
+      "https://www.linkedin.com/in/yakup-berhuni/"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">İçeriğe geç</a>
+
+  <!-- ============================== NAVBAR ============================== -->
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Ana menü" data-i18n-aria="a11y.mainNav">
+      <a href="#hero" class="nav-brand" aria-label="Yakup Berhuni — Ana sayfa">
+        <span class="brand-mark">YB</span>
+        <span class="brand-name">Yakup Berhuni</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about" class="nav-link" data-i18n="nav.about">Hakkımda</a></li>
+        <li><a href="#experience" class="nav-link" data-i18n="nav.experience">Deneyim</a></li>
+        <li><a href="#projects" class="nav-link" data-i18n="nav.projects">Projeler</a></li>
+        <li><a href="#skills" class="nav-link" data-i18n="nav.skills">Yetenekler</a></li>
+        <li><a href="#contact" class="nav-link" data-i18n="nav.contact">İletişim</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Dili değiştir" data-i18n-aria="a11y.langToggle">
+          <span class="lang-opt" data-lang-opt="tr">TR</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-opt" data-lang-opt="en">EN</span>
+        </button>
+
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Temayı değiştir" data-i18n-aria="a11y.themeToggle">
+          <!-- Sun (açık temaya geç) -->
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <!-- Moon (koyu temaya geç) -->
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav-links" data-i18n-aria="a11y.menuOpen">
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================== HERO ============================== -->
+    <section class="hero section" id="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-badge reveal">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.status">Staj ve proje iş birliklerine açık</span>
+          </div>
+
+          <p class="hero-eyebrow mono reveal" data-i18n="hero.greeting">Merhaba, ben</p>
+          <h1 class="hero-title reveal" id="hero-title">Yakup Berhuni</h1>
+          <p class="hero-role reveal">
+            <span class="role-prefix mono" aria-hidden="true">&gt;</span>
+            <span data-i18n="hero.role">Bilgisayar Mühendisliği Öğrencisi</span>
+          </p>
+
+          <p class="hero-summary reveal" data-i18n="hero.summary">
+            Kahramanmaraş Sütçü İmam Üniversitesi Bilgisayar Mühendisliği 4. sınıf öğrencisiyim (Tahmini Mezuniyet: 2027). Otonom sistemler, robotik (ROS 2), bilgisayarlı görü, gömülü sistemler ve backend yazılım geliştirme alanlarında gerçek dünya problemlerine uçtan uca çözümler üretiyorum.
+          </p>
+
+          <div class="hero-actions reveal">
+            <a href="#projects" class="btn btn-primary">
+              <span data-i18n="hero.ctaProjects">Projeleri İncele</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+            </a>
+            <a href="assets/cv/yakup-berhuni-cv.pdf" class="btn btn-secondary" download="Yakup-Berhuni-CV.pdf">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+              <span data-i18n="hero.ctaCv">CV İndir</span>
+            </a>
+          </div>
+
+          <ul class="social-list reveal" aria-label="Sosyal bağlantılar" data-i18n-aria="a11y.social">
+            <li>
+              <a href="https://github.com/yakupberhuni/" class="icon-btn social-btn" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <svg class="icon icon-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/yakup-berhuni/" class="icon-btn social-btn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <svg class="icon icon-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:yakupberhuni@gmail.com" class="icon-btn social-btn" aria-label="E-posta" data-i18n-aria="a11y.email">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="profile-card">
+            <div class="profile-frame">
+              <span class="corner corner-tl" aria-hidden="true"></span>
+              <span class="corner corner-tr" aria-hidden="true"></span>
+              <span class="corner corner-bl" aria-hidden="true"></span>
+              <span class="corner corner-br" aria-hidden="true"></span>
+
+              <!--
+                PROFİL FOTOĞRAFI:
+                Aşağıdaki <div class="img-placeholder ..."> bloğunu silip yerine şunu yazman yeterli:
+                <img src="assets/images/profile.jpg" alt="Yakup Berhuni" width="480" height="480">
+              -->
+              <div class="img-placeholder profile-placeholder" role="img" aria-label="Profil fotoğrafı yer tutucusu">
+                <span class="monogram">YB</span>
+                <span class="placeholder-label" data-i18n="hero.photoPlaceholder">Profil Fotoğrafı</span>
+                <span class="placeholder-path mono">assets/images/profile.jpg</span>
+              </div>
+            </div>
+
+            <dl class="profile-meta mono">
+              <div class="meta-row">
+                <dt data-i18n="hero.meta.location">konum</dt>
+                <dd>Kahramanmaraş, TR</dd>
+              </div>
+              <div class="meta-row">
+                <dt data-i18n="hero.meta.focus">odak</dt>
+                <dd>ROS 2 · CV · Embedded</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <ul class="hero-stats reveal">
+          <li class="stat">
+            <span class="stat-value mono">Finalist</span>
+            <span class="stat-label" data-i18n="hero.stats.teknofest">TEKNOFEST Robotaksi</span>
+          </li>
+          <li class="stat">
+            <span class="stat-value mono" data-i18n="hero.stats.ideathonValue">2.</span>
+            <span class="stat-label" data-i18n="hero.stats.ideathon">İDEATHON 2026 Derecesi</span>
+          </li>
+          <li class="stat">
+            <span class="stat-value mono">6+</span>
+            <span class="stat-label" data-i18n="hero.stats.projects">Uçtan Uca Mühendislik Projesi</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================== ABOUT & EDUCATION ============================== -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-index mono">01</span>
+          <h2 class="section-title" id="about-title" data-i18n="about.title">Hakkımda &amp; Eğitim</h2>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p class="lead" data-i18n="about.p1">
+              Yazılım geliştirme, donanım-yazılım entegrasyonu ve sistem mimarisi üzerine çalışan; C++, Python ve JavaScript ekosistemlerinde pratik projeler üreten bir mühendis adayıyım.
+            </p>
+            <p data-i18n="about.p2">
+              Teknolojiyi yalnızca tüketen değil, üreten tarafta yer almayı hedefliyorum. Sensörden gelen ham veriden karar veren algoritmaya, oradan da kullanıcının gördüğü arayüze kadar tüm katmanı uçtan uca tasarlamayı seviyorum.
+            </p>
+
+            <h3 class="subheading mono" data-i18n="about.certsTitle">// Sertifikalar</h3>
+            <ul class="cert-list">
+              <li class="cert-item">
+                <span class="cert-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89L17 22l-5-3-5 3 1.52-9.11"/></svg>
+                </span>
+                <div>
+                  <p class="cert-name" data-i18n="about.cert1">Python Programlama Dili</p>
+                  <p class="cert-org mono">BTK Akademi · 2025</p>
+                </div>
+              </li>
+              <li class="cert-item">
+                <span class="cert-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89L17 22l-5-3-5 3 1.52-9.11"/></svg>
+                </span>
+                <div>
+                  <p class="cert-name" data-i18n="about.cert2">JAVA ile Programlamaya Giriş</p>
+                  <p class="cert-org mono">BTK Akademi · 2025</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="edu-list">
+            <article class="card edu-card reveal">
+              <div class="edu-head">
+                <span class="edu-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+                </span>
+                <span class="edu-date mono" data-i18n="about.edu1.date">2023 – 2027 (Tahmini)</span>
+              </div>
+              <h3 class="edu-school">Kahramanmaraş Sütçü İmam Üniversitesi</h3>
+              <p class="edu-degree" data-i18n="about.edu1.degree">Bilgisayar Mühendisliği (Lisans)</p>
+            </article>
+
+            <article class="card edu-card reveal">
+              <div class="edu-head">
+                <span class="edu-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>
+                </span>
+                <span class="edu-date mono">2018 – 2022</span>
+              </div>
+              <h3 class="edu-school" data-i18n="about.edu2.school">Ceylanpınar Fen Lisesi</h3>
+              <p class="edu-degree" data-i18n="about.edu2.degree">Lise Diploması</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== EXPERIENCE ============================== -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-index mono">02</span>
+          <h2 class="section-title" id="experience-title" data-i18n="exp.title">Deneyim &amp; Topluluk Liderliği</h2>
+        </header>
+
+        <ol class="timeline">
+          <li class="timeline-item reveal">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="card timeline-card">
+              <div class="timeline-top">
+                <span class="timeline-date mono" data-i18n="exp.1.date">Temmuz 2025 – Ağustos 2025</span>
+                <span class="tag tag-accent" data-i18n="exp.type.internship">Staj</span>
+              </div>
+              <h3 class="timeline-title" data-i18n="exp.1.role">Yazılım Mühendisliği Stajyeri</h3>
+              <p class="timeline-org">İonbee</p>
+              <p class="timeline-desc" data-i18n="exp.1.desc">
+                Elektrikli araç (EV) şarj istasyonları için Node.js, MongoDB, WebSocket, REST API ve JWT tabanlı gerçek zamanlı bir backend sistemi geliştirdim.
+              </p>
+              <ul class="tag-list">
+                <li class="tag">Node.js</li>
+                <li class="tag">MongoDB</li>
+                <li class="tag">WebSocket</li>
+                <li class="tag">REST API</li>
+                <li class="tag">JWT</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="card timeline-card">
+              <div class="timeline-top">
+                <span class="timeline-date mono">2026</span>
+                <span class="tag tag-accent" data-i18n="exp.type.teaching">Eğitmenlik</span>
+              </div>
+              <h3 class="timeline-title" data-i18n="exp.2.role">ROS 2 &amp; Simülasyon Eğitmenliği / Atölyeleri</h3>
+              <p class="timeline-org" data-i18n="exp.2.org">Uygulamalı Atölye Serisi</p>
+              <p class="timeline-desc" data-i18n="exp.2.desc">
+                Bilgisayar Mühendisliği öğrencilerine ve proje takımlarına yönelik ROS 2 Jazzy, Gazebo ve CARLA tabanlı uygulamalı otonom sistem atölyeleri düzenledim.
+              </p>
+              <ul class="tag-list">
+                <li class="tag">ROS 2 Jazzy</li>
+                <li class="tag">Gazebo</li>
+                <li class="tag">CARLA</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="card timeline-card">
+              <div class="timeline-top">
+                <span class="timeline-date mono" data-i18n="exp.3.date">2025 – Günümüz</span>
+                <span class="tag tag-accent" data-i18n="exp.type.leadership">Liderlik</span>
+              </div>
+              <h3 class="timeline-title" data-i18n="exp.board">Yönetim Kurulu Üyesi</h3>
+              <p class="timeline-org" data-i18n="exp.3.org">KSÜ Teknoloji Geliştirme ve Uygulama Topluluğu</p>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="card timeline-card">
+              <div class="timeline-top">
+                <span class="timeline-date mono" data-i18n="exp.present">Günümüz</span>
+                <span class="tag tag-accent" data-i18n="exp.type.leadership">Liderlik</span>
+              </div>
+              <h3 class="timeline-title" data-i18n="exp.board">Yönetim Kurulu Üyesi</h3>
+              <p class="timeline-org" data-i18n="exp.4.org">KSÜ Birim Öğrenci Kalite Topluluğu</p>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="card timeline-card">
+              <div class="timeline-top">
+                <span class="timeline-date mono" data-i18n="exp.5.date">2024 – Günümüz</span>
+                <span class="tag tag-accent" data-i18n="exp.type.volunteer">Gönüllülük</span>
+              </div>
+              <h3 class="timeline-title" data-i18n="exp.5.role">Diğer Gönüllülük &amp; Üyelikler</h3>
+              <ul class="timeline-sublist">
+                <li>
+                  <span data-i18n="exp.5.item1">KSÜ Siber Güvenlik Topluluğu Üyesi</span>
+                  <span class="mono muted" data-i18n="exp.5.date">2024 – Günümüz</span>
+                </li>
+                <li>
+                  <span data-i18n="exp.5.item2">KSÜ T3 Vakfı Gönüllüsü</span>
+                  <span class="mono muted" data-i18n="exp.5.date">2024 – Günümüz</span>
+                </li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================== PROJECTS ============================== -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-index mono">03</span>
+          <h2 class="section-title" id="projects-title" data-i18n="projects.title">Öne Çıkan Projeler</h2>
+        </header>
+
+        <div class="filter-bar reveal" role="group" aria-label="Proje filtresi" data-i18n-aria="a11y.filter">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
+            <span data-i18n="projects.filter.all">Tümü</span>
+            <span class="filter-count mono" data-count="all">6</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="robotics" aria-pressed="false">
+            <span data-i18n="projects.filter.robotics">Robotik &amp; Otonom</span>
+            <span class="filter-count mono" data-count="robotics">2</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="software" aria-pressed="false">
+            <span data-i18n="projects.filter.software">Yazılım &amp; IoT</span>
+            <span class="filter-count mono" data-count="software">2</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="embedded" aria-pressed="false">
+            <span data-i18n="projects.filter.embedded">Gömülü &amp; CV</span>
+            <span class="filter-count mono" data-count="embedded">2</span>
+          </button>
+        </div>
+
+        <div class="project-grid" id="project-grid">
+
+          <!-- 1. Robotaksi -->
+          <article class="card project-card reveal" data-category="robotics">
+            <div class="project-media">
+              <!-- <img src="assets/images/robotaksi.jpg" alt="TEKNOFEST Robotaksi otonom aracı" loading="lazy"> -->
+              <div class="img-placeholder">
+                <svg class="icon placeholder-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/><path d="M9.5 17.5h5M3 12h18"/></svg>
+                <span class="placeholder-path mono">assets/images/robotaksi.jpg</span>
+              </div>
+              <span class="project-badge mono" data-i18n="projects.p1.badge">2025 – 2026 Finalist</span>
+            </div>
+            <div class="project-body">
+              <span class="project-category mono" data-i18n="projects.filter.robotics">Robotik &amp; Otonom</span>
+              <h3 class="project-title" data-i18n="projects.p1.title">TEKNOFEST Robotaksi — Otonom Araç Yazılım Mimarisi</h3>
+              <p class="project-desc" data-i18n="projects.p1.desc">
+                Binek otonom araç yarışması ve bitirme projesi kapsamında geliştirilen algılama, lokalizasyon ve kontrol yazılım yığını. LiDAR tabanlı engel tespiti, stereo odometri, şerit/nesne takibi ve PyQt5 tabanlı gerçek zamanlı telemetri analiz aracı içerir.
+              </p>
+              <ul class="tag-list">
+                <li class="tag">ROS 2</li><li class="tag">CARLA</li><li class="tag">OpenCV</li><li class="tag">YOLO</li>
+                <li class="tag">Python</li><li class="tag">C++</li><li class="tag">LiDAR</li><li class="tag">PyQt5</li>
+              </ul>
+            </div>
+            <div class="project-footer">
+              <!-- TODO: Projeye ait repo linkini buraya yaz -->
+              <a href="https://github.com/yakupberhuni/" class="link-btn" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                <span data-i18n="projects.github">GitHub</span>
+              </a>
+              <a href="https://github.com/yakupberhuni/" class="link-btn link-btn-ghost" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="projects.details">Detaylar</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 2. ROV -->
+          <article class="card project-card reveal" data-category="robotics">
+            <div class="project-media">
+              <!-- <img src="assets/images/rov.jpg" alt="6-DOF insansız sualtı aracı" loading="lazy"> -->
+              <div class="img-placeholder">
+                <svg class="icon placeholder-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/><path d="M2 17c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/><rect x="7" y="3" width="10" height="5" rx="2"/><path d="M12 8v2"/></svg>
+                <span class="placeholder-path mono">assets/images/rov.jpg</span>
+              </div>
+              <span class="project-badge mono">TEKNOFEST İSS · 2026</span>
+            </div>
+            <div class="project-body">
+              <span class="project-category mono" data-i18n="projects.filter.robotics">Robotik &amp; Otonom</span>
+              <h3 class="project-title" data-i18n="projects.p2.title">6-DOF İnsansız Sualtı Aracı (ROV) Kontrol Sistemi</h3>
+              <p class="project-meta mono">KSÜ DERİNAY GM</p>
+              <p class="project-desc" data-i18n="projects.p2.desc">
+                Vektörel 6 serbestlik dereceli sualtı aracı için Pixhawk Cube Orange Plus ve NVIDIA Jetson üzerinde kurgulanan kontrol, çift kamera görüntü aktarım ve UDP/TCP telemetri mimarisi.
+              </p>
+              <ul class="tag-list">
+                <li class="tag">ArduSub</li><li class="tag">Pixhawk</li><li class="tag">NVIDIA Jetson</li>
+                <li class="tag">Python</li><li class="tag">UDP/TCP</li><li class="tag">OpenCV</li>
+              </ul>
+            </div>
+            <div class="project-footer">
+              <!-- TODO: Projeye ait repo linkini buraya yaz -->
+              <a href="https://github.com/yakupberhuni/" class="link-btn" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                <span data-i18n="projects.github">GitHub</span>
+              </a>
+              <a href="https://github.com/yakupberhuni/" class="link-btn link-btn-ghost" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="projects.details">Detaylar</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 3. Akıllı Sera -->
+          <article class="card project-card reveal" data-category="software">
+            <div class="project-media">
+              <!-- <img src="assets/images/akilli-sera.jpg" alt="Akıllı Sera IoT platformu" loading="lazy"> -->
+              <div class="img-placeholder">
+                <svg class="icon placeholder-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V12"/><path d="M12 12C12 7 8 4 3 4c0 5 4 8 9 8z"/><path d="M12 15c0-4 3-7 8-7 0 4-3 7-8 7z"/><path d="M5 22h14"/></svg>
+                <span class="placeholder-path mono">assets/images/akilli-sera.jpg</span>
+              </div>
+              <span class="project-badge mono">2026</span>
+            </div>
+            <div class="project-body">
+              <span class="project-category mono" data-i18n="projects.filter.software">Yazılım &amp; IoT</span>
+              <h3 class="project-title" data-i18n="projects.p3.title">Akıllı Sera IoT Kontrol ve İzleme Platformu</h3>
+              <p class="project-desc" data-i18n="projects.p3.desc">
+                Sensör verilerini izleyen ve dinamik kural motoru ile otomatik aksiyon alan uçtan uca IoT platformu. JWT doğrulamalı REST API, web kontrol paneli ve masaüstü istemcisi geliştirildi.
+              </p>
+              <ul class="tag-list">
+                <li class="tag">Node.js</li><li class="tag">MySQL</li><li class="tag">REST API</li>
+                <li class="tag">JWT</li><li class="tag">JavaScript</li><li class="tag">IoT</li>
+              </ul>
+            </div>
+            <div class="project-footer">
+              <!-- TODO: Projeye ait repo linkini buraya yaz -->
+              <a href="https://github.com/yakupberhuni/" class="link-btn" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                <span data-i18n="projects.github">GitHub</span>
+              </a>
+              <a href="https://github.com/yakupberhuni/" class="link-btn link-btn-ghost" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="projects.details">Detaylar</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 4. Masa Tenisi -->
+          <article class="card project-card reveal" data-category="embedded">
+            <div class="project-media">
+              <!-- <img src="assets/images/masa-tenisi.jpg" alt="Otomatik masa tenisi skor takip prototipi" loading="lazy"> -->
+              <div class="img-placeholder">
+                <svg class="icon placeholder-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.24 13.24L20 20"/><circle cx="19" cy="5" r="2"/></svg>
+                <span class="placeholder-path mono">assets/images/masa-tenisi.jpg</span>
+              </div>
+              <span class="project-badge mono">2026</span>
+            </div>
+            <div class="project-body">
+              <span class="project-category mono" data-i18n="projects.filter.embedded">Gömülü &amp; CV</span>
+              <h3 class="project-title" data-i18n="projects.p4.title">Otomatik Masa Tenisi Skor Takip Prototipi</h3>
+              <p class="project-desc" data-i18n="projects.p4.desc">
+                Yüksek FPS üst kamera görüntü işleme ile Arduino bağlantılı piezo darbe sensörlerini birleştirerek top temaslarını ve skorları gerçek zamanlı tespit eden hibrit donanım-yazılım sistemi.
+              </p>
+              <ul class="tag-list">
+                <li class="tag">C++</li><li class="tag">PyQt5</li><li class="tag">OpenCV</li>
+                <li class="tag">Arduino</li><li class="tag" data-i18n="tags.piezo">Piezo Sensör</li>
+              </ul>
+            </div>
+            <div class="project-footer">
+              <!-- TODO: Projeye ait repo linkini buraya yaz -->
+              <a href="https://github.com/yakupberhuni/" class="link-btn" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                <span data-i18n="projects.github">GitHub</span>
+              </a>
+              <a href="https://github.com/yakupberhuni/" class="link-btn link-btn-ghost" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="projects.details">Detaylar</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 5. YDLIDAR -->
+          <article class="card project-card reveal" data-category="embedded">
+            <div class="project-media">
+              <!-- <img src="assets/images/ydlidar.jpg" alt="YDLIDAR G6 tarama görselleştiricisi" loading="lazy"> -->
+              <div class="img-placeholder">
+                <svg class="icon placeholder-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"/></svg>
+                <span class="placeholder-path mono">assets/images/ydlidar.jpg</span>
+              </div>
+              <span class="project-badge mono">2026</span>
+            </div>
+            <div class="project-body">
+              <span class="project-category mono" data-i18n="projects.filter.embedded">Gömülü &amp; CV</span>
+              <h3 class="project-title" data-i18n="projects.p5.title">YDLIDAR G6 Gerçek Zamanlı Tarama Görselleştiricisi</h3>
+              <p class="project-desc" data-i18n="projects.p5.desc">
+                NVIDIA Jetson Nano üzerinde YDLIDAR G6 sensöründen gelen ham hexadecimal seri port verilerini düşük gecikmeyle ayrıştırıp 2D harita olarak görselleştiren masaüstü aracı.
+              </p>
+              <ul class="tag-list">
+                <li class="tag">C++</li><li class="tag">Qt5</li><li class="tag">NVIDIA Jetson</li>
+                <li class="tag">Serial Port</li><li class="tag">LiDAR</li>
+              </ul>
+            </div>
+            <div class="project-footer">
+              <!-- TODO: Projeye ait repo linkini buraya yaz -->
+              <a href="https://github.com/yakupberhuni/" class="link-btn" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                <span data-i18n="projects.github">GitHub</span>
+              </a>
+              <a href="https://github.com/yakupberhuni/" class="link-btn link-btn-ghost" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="projects.details">Detaylar</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 6. Afet Hazırlık Asistanı -->
+          <article class="card project-card reveal" data-category="software">
+            <div class="project-media">
+              <!-- <img src="assets/images/afet-asistani.jpg" alt="Afet Hazırlık Asistanı" loading="lazy"> -->
+              <div class="img-placeholder">
+                <svg class="icon placeholder-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/></svg>
+                <span class="placeholder-path mono">assets/images/afet-asistani.jpg</span>
+              </div>
+              <span class="project-badge project-badge-award mono" data-i18n="projects.p6.badge">İDEATHON 2026 · 2.lik</span>
+            </div>
+            <div class="project-body">
+              <span class="project-category mono" data-i18n="projects.filter.software">Yazılım &amp; IoT</span>
+              <h3 class="project-title" data-i18n="projects.p6.title">Afet Hazırlık Asistanı</h3>
+              <p class="project-meta mono">Tekno GT</p>
+              <p class="project-desc" data-i18n="projects.p6.desc">
+                Afet öncesi ve anında kullanıcıları yönlendirmek ve hazırlık süreçlerini kolaylaştırmak amacıyla Tekno GT ekibiyle geliştirilen, İDEATHON 2026'da ikincilik derecesi alan proje.
+              </p>
+              <ul class="tag-list">
+                <li class="tag" data-i18n="tags.systemDesign">Sistem Tasarımı</li>
+                <li class="tag" data-i18n="tags.webMobile">Web/Mobil Konsept</li>
+                <li class="tag" data-i18n="tags.teamwork">Takım Çalışması</li>
+              </ul>
+            </div>
+            <div class="project-footer">
+              <!-- TODO: Projeye ait repo / sunum linkini buraya yaz -->
+              <a href="https://github.com/yakupberhuni/" class="link-btn" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                <span data-i18n="projects.github">GitHub</span>
+              </a>
+              <a href="https://github.com/yakupberhuni/" class="link-btn link-btn-ghost" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="projects.details">Detaylar</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+              </a>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="filter-empty" id="filter-empty" hidden data-i18n="projects.empty">Bu kategoride henüz proje yok.</p>
+      </div>
+    </section>
+
+    <!-- ============================== SKILLS ============================== -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-index mono">04</span>
+          <h2 class="section-title" id="skills-title" data-i18n="skills.title">Teknik Yetenekler</h2>
+        </header>
+
+        <div class="bento">
+          <article class="card bento-card bento-robotics reveal">
+            <div class="bento-head">
+              <span class="bento-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1.5"/><circle cx="15" cy="14" r="1.5"/><path d="M2 13v3M22 13v3"/></svg>
+              </span>
+              <h3 class="bento-title" data-i18n="skills.robotics.title">Robotik &amp; Otonom Sistemler</h3>
+            </div>
+            <p class="bento-desc" data-i18n="skills.robotics.desc">Simülasyondan sahaya: algılama, lokalizasyon, kontrol ve uçuş/sürüş kontrolcüleriyle entegrasyon.</p>
+            <ul class="chip-list">
+              <li class="chip">ROS 2</li><li class="chip">micro-ROS</li><li class="chip">ArduPilot / ArduSub</li>
+              <li class="chip">Gazebo</li><li class="chip">CARLA</li><li class="chip">Pixhawk</li><li class="chip">LiDAR</li>
+            </ul>
+          </article>
+
+          <article class="card bento-card bento-langs reveal">
+            <div class="bento-head">
+              <span class="bento-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+              </span>
+              <h3 class="bento-title" data-i18n="skills.langs.title">Programlama Dilleri</h3>
+            </div>
+            <ul class="chip-list">
+              <li class="chip">C</li><li class="chip">C++</li><li class="chip">Python</li><li class="chip">JavaScript</li>
+              <li class="chip">Java</li><li class="chip">PHP</li><li class="chip">SQL</li>
+            </ul>
+          </article>
+
+          <article class="card bento-card bento-cv reveal">
+            <div class="bento-head">
+              <span class="bento-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              </span>
+              <h3 class="bento-title" data-i18n="skills.cv.title">Görüntü İşleme &amp; Yapay Zekâ</h3>
+            </div>
+            <ul class="chip-list">
+              <li class="chip">OpenCV</li><li class="chip">YOLO</li><li class="chip">CUDA</li>
+              <li class="chip" data-i18n="skills.cv.computerVision">Bilgisayarlı Görü</li>
+            </ul>
+          </article>
+
+          <article class="card bento-card bento-embedded reveal">
+            <div class="bento-head">
+              <span class="bento-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg>
+              </span>
+              <h3 class="bento-title" data-i18n="skills.embedded.title">Gömülü Sistemler &amp; Donanım</h3>
+            </div>
+            <ul class="chip-list">
+              <li class="chip">NVIDIA Jetson</li><li class="chip">ESP32</li><li class="chip">Arduino</li>
+              <li class="chip">Teensy</li><li class="chip" data-i18n="skills.embedded.serial">Seri Haberleşme</li>
+            </ul>
+          </article>
+
+          <article class="card bento-card bento-backend reveal">
+            <div class="bento-head">
+              <span class="bento-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="1.5"/><rect x="2" y="14" width="20" height="7" rx="1.5"/><path d="M6 6.5h.01M6 17.5h.01"/></svg>
+              </span>
+              <h3 class="bento-title" data-i18n="skills.backend.title">Backend, Arayüz &amp; Araçlar</h3>
+            </div>
+            <ul class="chip-list">
+              <li class="chip">Node.js</li><li class="chip">REST API</li><li class="chip">WebSocket</li>
+              <li class="chip">MongoDB</li><li class="chip">MySQL</li><li class="chip">JWT</li>
+              <li class="chip">PyQt5 / Qt5</li><li class="chip">Linux (Ubuntu)</li><li class="chip">Git</li><li class="chip">VS Code</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CONTACT ============================== -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="card contact-card reveal">
+          <span class="section-index mono">05</span>
+          <h2 class="contact-title" id="contact-title" data-i18n="contact.title">Birlikte bir şeyler üretelim</h2>
+          <p class="contact-text" data-i18n="contact.text">
+            Staj, proje iş birliği, yarışma takımları ya da sadece teknik bir sohbet için bana e-posta yoluyla ulaşabilirsin.
+          </p>
+
+          <div class="email-box">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>
+            <a href="mailto:yakupberhuni@gmail.com" class="email-text mono" id="email-text">yakupberhuni@gmail.com</a>
+            <button type="button" class="copy-btn" id="copy-email" data-email="yakupberhuni@gmail.com" aria-live="polite">
+              <svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span class="copy-label" data-i18n="contact.copy">Kopyala</span>
+            </button>
+          </div>
+
+          <ul class="contact-links">
+            <li>
+              <a href="https://github.com/yakupberhuni/" class="contact-link" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                <span>GitHub</span>
+                <span class="contact-handle mono">@yakupberhuni</span>
+                <svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/yakup-berhuni/" class="contact-link" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+                <span>LinkedIn</span>
+                <span class="contact-handle mono">/in/yakup-berhuni</span>
+                <svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="assets/cv/yakup-berhuni-cv.pdf" class="contact-link" download="Yakup-Berhuni-CV.pdf">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+                <span data-i18n="hero.ctaCv">CV İndir</span>
+                <span class="contact-handle mono">PDF</span>
+                <svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">
+        <span>© 2026 Yakup Berhuni.</span>
+        <span data-i18n="footer.built">Saf HTML, CSS ve JavaScript ile geliştirildi.</span>
+      </p>
+      <a href="#top" class="back-to-top" id="back-to-top">
+        <span data-i18n="footer.top">Yukarı Çık</span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
